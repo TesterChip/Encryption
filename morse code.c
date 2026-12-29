@@ -1,358 +1,27 @@
 #include <cs50.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+void Eng_list();
+void atbash(char list[]);
+void morse_data(string list[]);
+void morse_decode(char list[]);
 
-void morse_data();
-void morse_decode();
+int option;
 
 int main(void)
 {
-    printf("1. Morse Code system\n2. Morse Code Decoder\n");
-    int option = get_int("Just Pick the no. to continue: ");
+    printf("1. Morse Code system\n2. Morse Code Decoder\n3. text to Atbash\n4. Atbash to text\n");
+    option = get_int("Just Pick the no. to continue: ");
 
-    if (option == 1)
-    {
-        morse_data();
-    }
-    else if (option == 2)
-    {
-        morse_decode();
-    }
+    Eng_list();
 }
 
-void morse_decode()
+void Eng_list()
 {
-    char alphabet[38];
-    alphabet[0] = 'A';
-    alphabet[1] = 'B';
-    alphabet[2] = 'C';
-    alphabet[3] = 'D';
-    alphabet[4] = 'E';
-    alphabet[5] = 'F';
-    alphabet[6] = 'G';
-    alphabet[7] = 'H';
-    alphabet[8] = 'I';
-    alphabet[9] = 'J';
-    alphabet[10] = 'K';
-    alphabet[11] = 'L';
-    alphabet[12] = 'M';
-    alphabet[13] = 'N';
-    alphabet[14] = 'O';
-    alphabet[15] = 'P';
-    alphabet[16] = 'Q';
-    alphabet[17] = 'R';
-    alphabet[18] = 'S';
-    alphabet[19] = 'T';
-    alphabet[20] = 'U';
-    alphabet[21] = 'V';
-    alphabet[22] = 'W';
-    alphabet[23] = 'X';
-    alphabet[24] = 'Y';
-    alphabet[25] = 'Z';
-    alphabet[26] = '?';
-    alphabet[27] = '.';
-    alphabet[28] = '0';
-    alphabet[29] = '1';
-    alphabet[30] = '2';
-    alphabet[31] = '3';
-    alphabet[32] = '4';
-    alphabet[33] = '5';
-    alphabet[34] = '6';
-    alphabet[35] = '7';
-    alphabet[36] = '8';
-    alphabet[37] = '9';
-
-    string message = get_string("Enter Message Pls: ");
-    size_t length = strlen(message);
-    for (int i = 0; i < length; i++)
-    {
-        if (message[i] == '/')
-        {
-            printf(" ");
-            if (message[i + 1] == ' ')
-            {
-                i += 1;
-            }
-        }
-        // Starts with DOT (.)
-        else if (message[i] == '.')
-        {
-            if (message[i + 1] == ' ' || message[i + 1] == '\0')
-            {
-                printf("%c", alphabet[4]);
-                i += 1;
-            }
-            // ..
-            else if (message[i + 1] == '.')
-            {
-                if (message[i + 2] == ' ' || message[i + 2] == '\0')
-                {
-                    printf("%c", alphabet[8]);
-                    i += 2;
-                }
-                // ...
-                else if (message[i + 2] == '.')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[18]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        if(message[i + 4] == ' ' || message[i + 4] == '\0')
-                        {
-                            printf("%c", alphabet[7]); // H (....)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '.')
-                        {
-                            printf("%c", alphabet[33]); // 5 (.....)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '-')
-                        {
-                            printf("%c", alphabet[32]); // 4 (....-)
-                            i += 4;
-                        }
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                       if (message[i + 4] == ' ' || message[i + 4] == '\0')
-                        {
-                            printf("%c", alphabet[21]); // V (...-)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '-')
-                        {
-                            printf("%c", alphabet[31]); // 3 (...--)
-                            i += 4;
-                        }
-                    }
-                }
-                // ..-
-                else if (message[i + 2] == '-')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[20]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        printf("%c", alphabet[5]);
-                        i += 4;
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                        if (message[i + 4] == '.' && message[i + 5] == '.')
-                        {
-                            printf("%c", alphabet[26]); // ? (..--..)
-                            i += 5;
-                        }
-                        else if (message[i + 4] == '-')
-                        {
-                            printf("%c", alphabet[30]); // 2 (..---)
-                            i += 4;
-                        }
-                    }
-                }
-            }
-            // .-
-            else if (message[i + 1] == '-')
-            {
-                if (message[i + 2] == ' ' || message[i + 2] == '\0')
-                {
-                    printf("%c", alphabet[0]);
-                    i += 2;
-                }
-                // .-.
-                else if (message[i + 2] == '.')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[17]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        printf("%c", alphabet[11]);
-                        i += 4;
-                    }
-                    else if (message[i + 3] == '-'){
-                        if(message[i + 4] == '.'){
-                            if(message[i + 5] == '-'){
-                                printf("%c", alphabet[27]);
-                                i += 5;
-                            }
-                        }
-                    }
-                }
-                // .--
-                else if (message[i + 2] == '-')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[22]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        printf("%c", alphabet[15]);
-                        i += 4;
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
-                        {
-                            printf("%c", alphabet[9]); // J (.---)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '-')
-                        {
-                            printf("%c", alphabet[29]); // 1 (.----)
-                            i += 4;
-                        }
-                    }
-                }
-            }
-        }
-        // Starts with DASH (-)
-        else if (message[i] == '-')
-        {
-            if (message[i + 1] == ' ' || message[i + 1] == '\0')
-            {
-                printf("%c", alphabet[19]);
-                i += 1;
-            }
-            // -.
-            else if (message[i + 1] == '.')
-            {
-                if (message[i + 2] == ' ' || message[i + 2] == '\0')
-                {
-                    printf("%c", alphabet[13]);
-                    i += 2;
-                }
-                // -..
-                else if (message[i + 2] == '.')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[3]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
-                        {
-                            printf("%c", alphabet[1]); // B (-...)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '.')
-                        {
-                            printf("%c", alphabet[34]); // 6 (-....)
-                            i += 4;
-                        }
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                        printf("%c", alphabet[23]);
-                        i += 4;
-                    }
-                }
-                // -.-
-                else if (message[i + 2] == '-')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[10]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        printf("%c", alphabet[2]);
-                        i += 4;
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                        printf("%c", alphabet[24]);
-                        i += 4;
-                    }
-                }
-            }
-            // --
-            else if (message[i + 1] == '-')
-            {
-                if (message[i + 2] == ' ' || message[i + 2] == '\0')
-                {
-                    printf("%c", alphabet[12]);
-                    i += 2;
-                }
-                // --.
-                else if (message[i + 2] == '.')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[6]);
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
-                        {
-                            printf("%c", alphabet[25]); // Z (--..)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '.')
-                        {
-                            printf("%c", alphabet[35]); // 7 (--...)
-                            i += 4;
-                        }
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                        printf("%c", alphabet[16]);
-                        i += 4;
-                    }
-                }
-                // ---
-                else if (message[i + 2] == '-')
-                {
-                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
-                    {
-                        printf("%c", alphabet[14]); // O (---)
-                        i += 3;
-                    }
-                    else if (message[i + 3] == '.')
-                    {
-                        if (message[i + 4] == '.')
-                        {
-                            printf("%c", alphabet[36]); // 8 (---..)
-                            i += 4;
-                        }
-                    }
-                    else if (message[i + 3] == '-')
-                    {
-                        if (message[i + 4] == '.')
-                        {
-                            printf("%c", alphabet[37]); // 9 (----.)
-                            i += 4;
-                        }
-                        else if (message[i + 4] == '-')
-                        {
-                            printf("%c", alphabet[28]); // 0 (-----)
-                            i += 4;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    printf("\n");
-}
-
-void morse_data()
-{
+    char English[38] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+                        'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+                        '?', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
     string morse[39];
     morse[0] = ".-";    // A
     morse[1] = "-...";  // B
@@ -383,179 +52,607 @@ void morse_data()
     morse[26] = " / ";
     morse[27] = "..--..";
     morse[28] = ".-.-.-";
-    morse[29] = "-----"; //0
-    morse[30] = ".----"; //1
-    morse[31] = "..---";  // 2
-    morse[32] = "...--";  // 3
-    morse[33] = "....-";  // 4
-    morse[34] = ".....";  // 5
-    morse[35] = "-....";  // 6
-    morse[36] = "--...";  // 7
-    morse[37] = "---..";  // 8
-    morse[38] = "----.";  // 9
+    morse[29] = "-----"; // 0
+    morse[30] = ".----"; // 1
+    morse[31] = "..---"; // 2
+    morse[32] = "...--"; // 3
+    morse[33] = "....-"; // 4
+    morse[34] = "....."; // 5
+    morse[35] = "-...."; // 6
+    morse[36] = "--..."; // 7
+    morse[37] = "---.."; // 8
+    morse[38] = "----."; // 9
+    if (option == 1)
+    {
+        morse_data(morse);
+    }
+    else if (option == 2)
+    {
+        morse_decode(English);
+    }
+    else if (option == 3 || option == 4)
+    {
+        atbash(English);
+    }
+}
 
+void morse_decode(char list[])
+{
+    string message = get_string("Enter Message Pls: ");
+    size_t length = strlen(message);
+    for (int i = 0; i < length; i++)
+    {
+        if (message[i] == '/')
+        {
+            printf(" ");
+            if (message[i + 1] == ' ')
+            {
+                i += 1;
+            }
+        }
+        // Starts with DOT (.)
+        else if (message[i] == '.')
+        {
+            if (message[i + 1] == ' ' || message[i + 1] == '\0')
+            {
+                printf("%c", list[4]);
+                i += 1;
+            }
+            // ..
+            else if (message[i + 1] == '.')
+            {
+                if (message[i + 2] == ' ' || message[i + 2] == '\0')
+                {
+                    printf("%c", list[8]);
+                    i += 2;
+                }
+                // ...
+                else if (message[i + 2] == '.')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[18]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", list[7]); // H (....)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '.')
+                        {
+                            printf("%c", list[33]); // 5 (.....)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", list[32]); // 4 (....-)
+                            i += 4;
+                        }
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", list[21]); // V (...-)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", list[31]); // 3 (...--)
+                            i += 4;
+                        }
+                    }
+                }
+                // ..-
+                else if (message[i + 2] == '-')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[20]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        printf("%c", list[5]);
+                        i += 4;
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == '.' && message[i + 5] == '.')
+                        {
+                            printf("%c", list[26]); // ? (..--..)
+                            i += 5;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", list[30]); // 2 (..---)
+                            i += 4;
+                        }
+                    }
+                }
+            }
+            // .-
+            else if (message[i + 1] == '-')
+            {
+                if (message[i + 2] == ' ' || message[i + 2] == '\0')
+                {
+                    printf("%c", list[0]);
+                    i += 2;
+                }
+                // .-.
+                else if (message[i + 2] == '.')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[17]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        printf("%c", list[11]);
+                        i += 4;
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == '.')
+                        {
+                            if (message[i + 5] == '-')
+                            {
+                                printf("%c", list[27]);
+                                i += 5;
+                            }
+                        }
+                    }
+                }
+                // .--
+                else if (message[i + 2] == '-')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[22]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        printf("%c", list[15]);
+                        i += 4;
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", list[9]); // J (.---)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", list[29]); // 1 (.----)
+                            i += 4;
+                        }
+                    }
+                }
+            }
+        }
+        // Starts with DASH (-)
+        else if (message[i] == '-')
+        {
+            if (message[i + 1] == ' ' || message[i + 1] == '\0')
+            {
+                printf("%c", list[19]);
+                i += 1;
+            }
+            // -.
+            else if (message[i + 1] == '.')
+            {
+                if (message[i + 2] == ' ' || message[i + 2] == '\0')
+                {
+                    printf("%c", list[13]);
+                    i += 2;
+                }
+                // -..
+                else if (message[i + 2] == '.')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[3]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", list[1]); // B (-...)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '.')
+                        {
+                            printf("%c", list[34]); // 6 (-....)
+                            i += 4;
+                        }
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        printf("%c", list[23]);
+                        i += 4;
+                    }
+                }
+                // -.-
+                else if (message[i + 2] == '-')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[10]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        printf("%c", list[2]);
+                        i += 4;
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        printf("%c", list[24]);
+                        i += 4;
+                    }
+                }
+            }
+            // --
+            else if (message[i + 1] == '-')
+            {
+                if (message[i + 2] == ' ' || message[i + 2] == '\0')
+                {
+                    printf("%c", list[12]);
+                    i += 2;
+                }
+                // --.
+                else if (message[i + 2] == '.')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[6]);
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", list[25]); // Z (--..)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '.')
+                        {
+                            printf("%c", list[35]); // 7 (--...)
+                            i += 4;
+                        }
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        printf("%c", list[16]);
+                        i += 4;
+                    }
+                }
+                // ---
+                else if (message[i + 2] == '-')
+                {
+                    if (message[i + 3] == ' ' || message[i + 3] == '\0')
+                    {
+                        printf("%c", list[14]); // O (---)
+                        i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        if (message[i + 4] == '.')
+                        {
+                            printf("%c", list[36]); // 8 (---..)
+                            i += 4;
+                        }
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == '.')
+                        {
+                            printf("%c", list[37]); // 9 (----.)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", list[28]); // 0 (-----)
+                            i += 4;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    printf("\n");
+}
 
+void morse_data(string list[])
+{
     string message = get_string("Enter Message Pls: ");
     size_t length = strlen(message);
     for (int i = 0; i < length; i++)
     {
         if (message[i] == 'A' || message[i] == 'a')
         {
-            printf("%s ", morse[0]);
+            printf("%s ", list[0]);
         }
         else if (message[i] == 'B' || message[i] == 'b')
         {
-            printf("%s ", morse[1]);
+            printf("%s ", list[1]);
         }
         else if (message[i] == 'C' || message[i] == 'c')
         {
-            printf("%s ", morse[2]);
+            printf("%s ", list[2]);
         }
         else if (message[i] == 'D' || message[i] == 'd')
         {
-            printf("%s ", morse[3]);
+            printf("%s ", list[3]);
         }
         else if (message[i] == 'E' || message[i] == 'e')
         {
-            printf("%s ", morse[4]);
+            printf("%s ", list[4]);
         }
         else if (message[i] == 'F' || message[i] == 'f')
         {
-            printf("%s ", morse[5]);
+            printf("%s ", list[5]);
         }
         else if (message[i] == 'G' || message[i] == 'g')
         {
-            printf("%s ", morse[6]);
+            printf("%s ", list[6]);
         }
         else if (message[i] == 'H' || message[i] == 'h')
         {
-            printf("%s ", morse[7]);
+            printf("%s ", list[7]);
         }
         else if (message[i] == 'I' || message[i] == 'i')
         {
-            printf("%s ", morse[8]);
+            printf("%s ", list[8]);
         }
         else if (message[i] == 'J' || message[i] == 'j')
         {
-            printf("%s ", morse[9]);
+            printf("%s ", list[9]);
         }
         else if (message[i] == 'K' || message[i] == 'k')
         {
-            printf("%s ", morse[10]);
+            printf("%s ", list[10]);
         }
         else if (message[i] == 'L' || message[i] == 'l')
         {
-            printf("%s ", morse[11]);
+            printf("%s ", list[11]);
         }
         else if (message[i] == 'M' || message[i] == 'm')
         {
-            printf("%s ", morse[12]);
+            printf("%s ", list[12]);
         }
         else if (message[i] == 'N' || message[i] == 'n')
         {
-            printf("%s ", morse[13]);
+            printf("%s ", list[13]);
         }
         else if (message[i] == 'O' || message[i] == 'o')
         {
-            printf("%s ", morse[14]);
+            printf("%s ", list[14]);
         }
         else if (message[i] == 'P' || message[i] == 'p')
         {
-            printf("%s ", morse[15]);
+            printf("%s ", list[15]);
         }
         else if (message[i] == 'Q' || message[i] == 'q')
         {
-            printf("%s ", morse[16]);
+            printf("%s ", list[16]);
         }
         else if (message[i] == 'R' || message[i] == 'r')
         {
-            printf("%s ", morse[17]);
+            printf("%s ", list[17]);
         }
         else if (message[i] == 'S' || message[i] == 's')
         {
-            printf("%s ", morse[18]);
+            printf("%s ", list[18]);
         }
         else if (message[i] == 'T' || message[i] == 't')
         {
-            printf("%s ", morse[19]);
+            printf("%s ", list[19]);
         }
         else if (message[i] == 'U' || message[i] == 'u')
         {
-            printf("%s ", morse[20]);
+            printf("%s ", list[20]);
         }
         else if (message[i] == 'V' || message[i] == 'v')
         {
-            printf("%s ", morse[21]);
+            printf("%s ", list[21]);
         }
         else if (message[i] == 'W' || message[i] == 'w')
         {
-            printf("%s ", morse[22]);
+            printf("%s ", list[22]);
         }
         else if (message[i] == 'X' || message[i] == 'x')
         {
-            printf("%s ", morse[23]);
+            printf("%s ", list[23]);
         }
         else if (message[i] == 'Y' || message[i] == 'y')
         {
-            printf("%s ", morse[24]);
+            printf("%s ", list[24]);
         }
         else if (message[i] == 'Z' || message[i] == 'z')
         {
-            printf("%s ", morse[25]);
+            printf("%s ", list[25]);
         }
         else if (message[i] == ' ')
         {
-            printf("%s ", morse[26]);
+            printf("%s ", list[26]);
         }
         else if (message[i] == '?')
         {
-            printf("%s ", morse[27]);
+            printf("%s ", list[27]);
         }
         else if (message[i] == '.')
         {
-            printf("%s ", morse[28]);
+            printf("%s ", list[28]);
         }
         else if (message[i] == '0')
         {
-            printf("%s ", morse[29]);
+            printf("%s ", list[29]);
         }
         else if (message[i] == '1')
         {
-            printf("%s ", morse[30]);
+            printf("%s ", list[30]);
         }
         else if (message[i] == '2')
         {
-            printf("%s ", morse[31]);
+            printf("%s ", list[31]);
         }
         else if (message[i] == '3')
         {
-            printf("%s ", morse[32]);
+            printf("%s ", list[32]);
         }
         else if (message[i] == '4')
         {
-            printf("%s ", morse[33]);
+            printf("%s ", list[33]);
         }
         else if (message[i] == '5')
         {
-            printf("%s ", morse[34]);
+            printf("%s ", list[34]);
         }
         else if (message[i] == '6')
         {
-            printf("%s ", morse[35]);
+            printf("%s ", list[35]);
         }
         else if (message[i] == '7')
         {
-            printf("%s ", morse[36]);
+            printf("%s ", list[36]);
         }
         else if (message[i] == '8')
         {
-            printf("%s ", morse[37]);
+            printf("%s ", list[37]);
         }
         else if (message[i] == '9')
         {
-            printf("%s ", morse[38]);
+            printf("%s ", list[38]);
         }
+    }
+    printf("\n");
+}
 
+void atbash(char list[])
+{
+
+    // data set
+    string text = get_string("Enter text at me: ");
+    size_t length = strlen(text);
+    for (int i = 0; i < length; i++)
+    {
+        char new_text = toupper(text[i]);
+        if (new_text == 'A')
+        {
+            printf("%c", list[25]);
+        }
+        else if (new_text == 'B')
+        {
+            printf("%c", list[24]);
+        }
+        else if (new_text == 'C')
+        {
+            printf("%c", list[23]);
+        }
+        else if (new_text == 'D')
+        {
+            printf("%c", list[22]);
+        }
+        else if (new_text == 'E')
+        {
+            printf("%c", list[21]);
+        }
+        else if (new_text == 'F')
+        {
+            printf("%c", list[20]);
+        }
+        else if (new_text == 'G')
+        {
+            printf("%c", list[19]);
+        }
+        else if (new_text == 'H')
+        {
+            printf("%c", list[18]);
+        }
+        else if (new_text == 'I')
+        {
+            printf("%c", list[17]);
+        }
+        else if (new_text == 'J')
+        {
+            printf("%c", list[16]);
+        }
+        else if (new_text == 'K')
+        {
+            printf("%c", list[15]);
+        }
+        else if (new_text == 'L')
+        {
+            printf("%c", list[14]);
+        }
+        else if (new_text == 'M')
+        {
+            printf("%c", list[13]);
+        }
+        else if (new_text == 'N')
+        {
+            printf("%c", list[12]);
+        }
+        else if (new_text == 'O')
+        {
+            printf("%c", list[11]);
+        }
+        else if (new_text == 'P')
+        {
+            printf("%c", list[10]);
+        }
+        else if (new_text == 'Q')
+        {
+            printf("%c", list[9]);
+        }
+        else if (new_text == 'R')
+        {
+            printf("%c", list[8]);
+        }
+        else if (new_text == 'S')
+        {
+            printf("%c", list[7]);
+        }
+        else if (new_text == 'T')
+        {
+            printf("%c", list[6]);
+        }
+        else if (new_text == 'U')
+        {
+            printf("%c", list[5]);
+        }
+        else if (new_text == 'V')
+        {
+            printf("%c", list[4]);
+        }
+        else if (new_text == 'W')
+        {
+            printf("%c", list[3]);
+        }
+        else if (new_text == 'X')
+        {
+            printf("%c", list[2]);
+        }
+        else if (new_text == 'Y')
+        {
+            printf("%c", list[1]);
+        }
+        else if (new_text == 'Z')
+        {
+            printf("%c", list[0]);
+        }
+        else
+        {
+            printf("%c", new_text);
+        }
     }
     printf("\n");
 }
