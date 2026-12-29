@@ -22,7 +22,7 @@ int main(void)
 
 void morse_decode()
 {
-    char alphabet[26];
+    char alphabet[38];
     alphabet[0] = 'A';
     alphabet[1] = 'B';
     alphabet[2] = 'C';
@@ -49,6 +49,18 @@ void morse_decode()
     alphabet[23] = 'X';
     alphabet[24] = 'Y';
     alphabet[25] = 'Z';
+    alphabet[26] = '?';
+    alphabet[27] = '.';
+    alphabet[28] = '0';
+    alphabet[29] = '1';
+    alphabet[30] = '2';
+    alphabet[31] = '3';
+    alphabet[32] = '4';
+    alphabet[33] = '5';
+    alphabet[34] = '6';
+    alphabet[35] = '7';
+    alphabet[36] = '8';
+    alphabet[37] = '9';
 
     string message = get_string("Enter Message Pls: ");
     size_t length = strlen(message);
@@ -88,13 +100,34 @@ void morse_decode()
                     }
                     else if (message[i + 3] == '.')
                     {
-                        printf("%c", alphabet[7]);
-                        i += 4;
+                        if(message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", alphabet[7]); // H (....)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '.')
+                        {
+                            printf("%c", alphabet[33]); // 5 (.....)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", alphabet[32]); // 4 (....-)
+                            i += 4;
+                        }
                     }
                     else if (message[i + 3] == '-')
                     {
-                        printf("%c", alphabet[21]);
-                        i += 4;
+                       if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", alphabet[21]); // V (...-)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", alphabet[31]); // 3 (...--)
+                            i += 4;
+                        }
                     }
                 }
                 // ..-
@@ -109,6 +142,19 @@ void morse_decode()
                     {
                         printf("%c", alphabet[5]);
                         i += 4;
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == '.' && message[i + 5] == '.')
+                        {
+                            printf("%c", alphabet[26]); // ? (..--..)
+                            i += 5;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", alphabet[30]); // 2 (..---)
+                            i += 4;
+                        }
                     }
                 }
             }
@@ -133,6 +179,14 @@ void morse_decode()
                         printf("%c", alphabet[11]);
                         i += 4;
                     }
+                    else if (message[i + 3] == '-'){
+                        if(message[i + 4] == '.'){
+                            if(message[i + 5] == '-'){
+                                printf("%c", alphabet[27]);
+                                i += 5;
+                            }
+                        }
+                    }
                 }
                 // .--
                 else if (message[i + 2] == '-')
@@ -149,8 +203,16 @@ void morse_decode()
                     }
                     else if (message[i + 3] == '-')
                     {
-                        printf("%c", alphabet[9]);
-                        i += 4;
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", alphabet[9]); // J (.---)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", alphabet[29]); // 1 (.----)
+                            i += 4;
+                        }
                     }
                 }
             }
@@ -181,8 +243,16 @@ void morse_decode()
                     }
                     else if (message[i + 3] == '.')
                     {
-                        printf("%c", alphabet[1]);
-                        i += 4;
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", alphabet[1]); // B (-...)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '.')
+                        {
+                            printf("%c", alphabet[34]); // 6 (-....)
+                            i += 4;
+                        }
                     }
                     else if (message[i + 3] == '-')
                     {
@@ -228,8 +298,16 @@ void morse_decode()
                     }
                     else if (message[i + 3] == '.')
                     {
-                        printf("%c", alphabet[25]);
-                        i += 4;
+                        if (message[i + 4] == ' ' || message[i + 4] == '\0')
+                        {
+                            printf("%c", alphabet[25]); // Z (--..)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '.')
+                        {
+                            printf("%c", alphabet[35]); // 7 (--...)
+                            i += 4;
+                        }
                     }
                     else if (message[i + 3] == '-')
                     {
@@ -242,8 +320,29 @@ void morse_decode()
                 {
                     if (message[i + 3] == ' ' || message[i + 3] == '\0')
                     {
-                        printf("%c", alphabet[14]);
+                        printf("%c", alphabet[14]); // O (---)
                         i += 3;
+                    }
+                    else if (message[i + 3] == '.')
+                    {
+                        if (message[i + 4] == '.')
+                        {
+                            printf("%c", alphabet[36]); // 8 (---..)
+                            i += 4;
+                        }
+                    }
+                    else if (message[i + 3] == '-')
+                    {
+                        if (message[i + 4] == '.')
+                        {
+                            printf("%c", alphabet[37]); // 9 (----.)
+                            i += 4;
+                        }
+                        else if (message[i + 4] == '-')
+                        {
+                            printf("%c", alphabet[28]); // 0 (-----)
+                            i += 4;
+                        }
                     }
                 }
             }
@@ -254,7 +353,7 @@ void morse_decode()
 
 void morse_data()
 {
-    string morse[27];
+    string morse[39];
     morse[0] = ".-";    // A
     morse[1] = "-...";  // B
     morse[2] = "-.-.";  // C
@@ -282,6 +381,19 @@ void morse_data()
     morse[24] = "-.--"; // Y
     morse[25] = "--.."; // Z
     morse[26] = " / ";
+    morse[27] = "..--..";
+    morse[28] = ".-.-.-";
+    morse[29] = "-----"; //0
+    morse[30] = ".----"; //1
+    morse[31] = "..---";  // 2
+    morse[32] = "...--";  // 3
+    morse[33] = "....-";  // 4
+    morse[34] = ".....";  // 5
+    morse[35] = "-....";  // 6
+    morse[36] = "--...";  // 7
+    morse[37] = "---..";  // 8
+    morse[38] = "----.";  // 9
+
 
     string message = get_string("Enter Message Pls: ");
     size_t length = strlen(message);
@@ -395,6 +507,55 @@ void morse_data()
         {
             printf("%s ", morse[26]);
         }
+        else if (message[i] == '?')
+        {
+            printf("%s ", morse[27]);
+        }
+        else if (message[i] == '.')
+        {
+            printf("%s ", morse[28]);
+        }
+        else if (message[i] == '0')
+        {
+            printf("%s ", morse[29]);
+        }
+        else if (message[i] == '1')
+        {
+            printf("%s ", morse[30]);
+        }
+        else if (message[i] == '2')
+        {
+            printf("%s ", morse[31]);
+        }
+        else if (message[i] == '3')
+        {
+            printf("%s ", morse[32]);
+        }
+        else if (message[i] == '4')
+        {
+            printf("%s ", morse[33]);
+        }
+        else if (message[i] == '5')
+        {
+            printf("%s ", morse[34]);
+        }
+        else if (message[i] == '6')
+        {
+            printf("%s ", morse[35]);
+        }
+        else if (message[i] == '7')
+        {
+            printf("%s ", morse[36]);
+        }
+        else if (message[i] == '8')
+        {
+            printf("%s ", morse[37]);
+        }
+        else if (message[i] == '9')
+        {
+            printf("%s ", morse[38]);
+        }
+
     }
     printf("\n");
 }
