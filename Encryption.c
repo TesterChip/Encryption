@@ -6,15 +6,28 @@ void Eng_list();
 void atbash(char list[]);
 void morse_data(string list[]);
 void morse_decode(char list[]);
+void ascii();
+void ascii_decode();
 
 int option;
 
 int main(void)
 {
-    printf("1. Morse Code system\n2. Morse Code Decoder\n3. text to Atbash\n4. Atbash to text\n");
+    printf("1. Morse Code system\n2. Morse Code Decoder\n3. text to Atbash\n4. Atbash to text\n5. Text to ASCII code\n6. ASCII code to text\n");
     option = get_int("Just Pick the no. to continue: ");
 
-    Eng_list();
+    if (option == 5)
+    {
+        ascii();
+    }
+    else if (option == 6)
+    {
+        ascii_decode();
+    }
+    else
+    {
+        Eng_list();
+    }
 }
 
 void Eng_list()
@@ -653,6 +666,21 @@ void atbash(char list[])
         {
             printf("%c", new_text);
         }
+    }
+    printf("\n");
+}
+
+void ascii_decode()
+{
+}
+
+void ascii()
+{
+    string message = get_string("Enter the text: ");
+    size_t length = strlen(message);
+    for (int i = 0; i < length; i++)
+    {
+        printf("%i ", message[i]);
     }
     printf("\n");
 }
